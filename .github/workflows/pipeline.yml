@@ -17,6 +17,7 @@ jobs:
         with:
           python-version: '3.11'
 
+
       - name: Install dependencies
         run: |
 
@@ -26,3 +27,4 @@ jobs:
           AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
         run: |
           python main.py
+
