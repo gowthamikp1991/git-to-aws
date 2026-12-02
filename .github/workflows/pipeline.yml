@@ -11,17 +11,13 @@ runs-on: ubuntu-latest
 steps:
 - name: Checkout code
 uses: actions/checkout@v4
-
 - name: Install Python
 uses: actions/setup-python@v5
 with:
 python-version: '3.11'
-
 - name: Run pipeline
 env:
  AWS_ACCESS_KEY_ID: ${{ secrets.aws_access_key_id }}
 AWS_SECRET_ACCESS_KEY: ${{ secrets.aws_secret_access_key }}
 run: python main.py
-AWS_ACCESS_KEY_ID: ${{ secrets.aws_access_key_id }}
-AWS_SECRET_ACCESS_KEY: ${{ secrets.aws_secret_access_key }}
-run: python main.py
+
