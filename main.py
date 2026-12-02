@@ -27,8 +27,8 @@ s3 = boto3.client(
 )
 
 s3.put_object(
-    Bucket="gowthamis3",
-    Key="data_customer.csv",
+    Bucket="gowthami-git",
+    Key="gitpractice.csv",
     Body=csv_buffer.getvalue(),
 )
 print("file successfully uploaded")
