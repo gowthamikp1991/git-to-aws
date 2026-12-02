@@ -1,33 +1,34 @@
-import requests
-import pandas as pd
-import boto3
+from io import StringIO
 import os
-from io import stringIO
-#API URL
-url="https://jsonplaceholder.typicode.com/posts"
+import boto3
+import pandas as pd
+import requests
 
-#fetch data
-response=requests.get(url)
-data=response.json()
+# API URL
+url = "https://jsonplaceholder.typicode.com/posts"
 
-#convert to DataFrame
-df=pd.DataFrame(data)
+# fetch data
+response = requests.get(url)
+response.raise_for_status()
+data = response.json()
 
-#convert to csv
-csv_buffer=stringIO()
-df.to_csv(csv_buffer,index=false)
+# convert to DataFrame
+df = pd.DataFrame(data)
 
-#upload to s3
-s3=boto3.client(
-     's3',
-       aws_access_key_id=os.environ["AWS_ACCESS_KEY_ID"],
-       aws_secret_access_key=os.environ["AWS_SECRET_ACCESS_KEY"]
+# convert to csv
+csv_buffer = StringIO()
+df.to_csv(csv_buffer, index=False)
+
+# upload to s3
+s3 = boto3.client(
+    "s3",
+    aws_access_key_id=os.environ["AWS_ACCESS_KEY_ID"],
+    aws_secret_access_key=os.environ["AWS_SECRET_ACCESS_KEY"],
 )
 
 s3.put_object(
-     Bucket='gowthamis3',
-      key='data_customer.csv',
-      Body=csv_buffer.getvalue()
+    Bucket="gowthamis3",
+    Key="data_customer.csv",
+    Body=csv_buffer.getvalue(),
 )
-print("file successfuly uploaded")
-    
+print("file successfully uploaded")
